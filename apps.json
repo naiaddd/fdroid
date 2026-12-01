@@ -72,5 +72,9 @@
   "wayline": {
     "packageName": "dev.jim.wayline",
     "displayName": "Wayline"
+  },
+  "screentranslate": {
+    "packageName": "dev.jim.screentranslate",
+    "displayName": "Screen Translate"
   }
 }
