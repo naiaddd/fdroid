@@ -2,6 +2,7 @@
 """Run Room Glow's deployment path in temporary repositories, without network."""
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -37,6 +38,8 @@ printf test-apk > app/build/outputs/apk/release/app-release.apk
             self.git(repo, 'config', 'user.email', 'test@example.invalid')
         (self.root / 'apps.json').write_text('{"existing":{"packageName":"example.app","displayName":"Existing"}}\n')
         script = DEPLOY.read_text()
+        script = re.sub(r'^ROOMGLOW_VERSION="[^"]*"', 'ROOMGLOW_VERSION="1.1.0"', script, flags=re.M)
+        script = re.sub(r'^ROOMGLOW_VERSION_CODE=\d+', 'ROOMGLOW_VERSION_CODE=2', script, flags=re.M)
         script = script.replace('WORKSPACE_DIR="/home/jim/dev/stable/fdroid"', f'WORKSPACE_DIR="{self.root}"')
         script = script.replace('ROOMGLOW_DIR="/home/jim/dev/workbench/room-glow"', f'ROOMGLOW_DIR="{self.app}"')
         script = script.replace('source "$VENV_PATH/bin/activate"', ': # no venv needed in fixture')
