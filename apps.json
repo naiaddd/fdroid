@@ -76,5 +76,9 @@
   "screentranslate": {
     "packageName": "dev.jim.screentranslate",
     "displayName": "Screen Translate"
+  },
+  "roomglow": {
+    "packageName": "au.james.roomglow",
+    "displayName": "Room Glow"
   }
 }
